@@ -1,0 +1,7 @@
+# secret: never commit
+.elevenlabs-key
+# voice auditions and lookup data (not needed by the game)
+voices/samples/
+voices/candidates.json
+.DS_Store
+.claude/

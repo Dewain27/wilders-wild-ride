@@ -1334,13 +1334,13 @@ function updateHay(g,dt){
   if(!g.done){for(let i=g.bales.length-1;i>=0;i--){const b=g.bales[i];if(b.z>5)continue;
     const dx=b.x-t.x,dy=b.y-t.y,lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca,d=Math.hypot(dx,dy)||.01;
     if(L.round){
-      const lined=lx>5*S&&lx<92*S*EZ&&Math.abs(ly)<(e?34:26)*S,tooFast=sp>(e?240:190);
+      const lined=lx>-5*S&&lx<104*S*EZ&&Math.abs(ly)<(e?52:44)*S,tooFast=sp>(e?320:270);
       if(lined&&!tooFast&&t.bales<g.baleCap){g.bales.splice(i,1);t.bales++;sfx.thud();sfx.pop(t.bales);floatText(g,b.x,b.y-30,'Speared it!','#fff',24);burst(g,b.x,b.y,16,['#e8c25a','#c9a03a','#fff3b0'],150,4);break;}
       if(lx>-45*S&&lx<96*S&&Math.abs(ly)<62*S&&sp>25&&Math.hypot(b.vx,b.vy)<sp){// knocked it - it rolls away
-        const k=Math.max(sp,140)*(lined&&t.bales>=g.baleCap?.8:1.25),nx=dx/d,ny=dy/d;b.vx=nx*k+ca*k*.3;b.vy=ny*k+sa*k*.3;b.spin=rand(-2,2);
+        const gentle=sp<110,k=(gentle?Math.max(sp,40)*.7:sp*1.1)*(lined&&t.bales>=g.baleCap?.8:1),nx=dx/d,ny=dy/d;b.vx=nx*k+ca*k*.3;b.vy=ny*k+sa*k*.3;b.spin=rand(-2,2);
         if(d<R+35){b.x=t.x+nx*(R+35);b.y=t.y+ny*(R+35);}
         if(g.rollT<=0){g.rollT=3;if(lined&&t.bales>=g.baleCap){if(g.fullT<=0){g.fullT=3;sfx.full();bigText('Spear is full! Go stack them on the pad!','#ff6b3d',2);}}
-          else{floatText(g,b.x,b.y-40,tooFast?'Too fast! It rolled away!':'Line it up straight!','#ffde00',26);talk('roll',{chatty:true,chance:.7});}}
+          else if(!gentle){floatText(g,b.x,b.y-40,tooFast?'Too fast! It rolled away!':'Line it up straight!','#ffde00',26);talk('roll',{chatty:true,chance:.7});}}
       }
       continue;}
     if(lx>5*S&&lx<88*S*EZ&&Math.abs(ly)<46*S*EZ){
